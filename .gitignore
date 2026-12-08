@@ -1,0 +1,23 @@
+# Builds and generated render output
+/build*/
+/results/
+/output/
+/test_out/
+
+# Python caches and local environments
+__pycache__/
+*.py[cod]
+/.venv/
+/venv/
+
+# Course report, benchmark evidence, and local reference files
+/report-skeleton.md
+/ProjectReport-379K.pdf
+/205022_1332538.jpg
+/docs/report-data/
+/docs/test_logs/
+/docs/VALIDATION.md
+
+# OS metadata
+Thumbs.db
+.DS_Store
