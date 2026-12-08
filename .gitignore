@@ -10,13 +10,47 @@ __pycache__/
 /.venv/
 /venv/
 
-# Course report, benchmark evidence, and local reference files
+# Course submission files and local reference material
 /report-skeleton.md
 /ProjectReport-379K.pdf
+/DynamicRay-Final-Report*.pdf
 /205022_1332538.jpg
-/docs/report-data/
-/docs/test_logs/
+/job.slurm
+/docs/ARCHITECTURE.md
+/docs/EXPERIMENTS.md
 /docs/VALIDATION.md
+/docs/VALIDATION_V1.md
+
+# Local copies of Slurm and Nsight outputs
+/dynamicray-*.log
+/scene-*-details.txt
+/scene-*-metrics.csv
+/*.ncu-rep
+
+# Compact measurement records cited by the report
+/docs/report-data/*
+!/docs/report-data/breakwater-mode-comparison.csv
+!/docs/report-data/breakwater-parity.json
+!/docs/report-data/dynamicray-ncu-3653371.log
+!/docs/report-data/ncu-scene-2-details.txt
+!/docs/report-data/ncu-scene-3-details.txt
+!/docs/report-data/performance.json
+!/docs/report-data/proposal.json
+!/docs/report-data/quality-equal-samples.csv
+!/docs/report-data/quality.json
+
+# Verification records and CUDA archive references cited by the report
+/docs/test_logs/*
+!/docs/test_logs/cpu_and_mock_tests.txt
+!/docs/test_logs/cuda_archive_dynamicray_ls6.slurm
+!/docs/test_logs/cuda_archive_v2_regression.txt
+!/docs/test_logs/cuda_archive_v2_sanitizer.txt
+!/docs/test_logs/cuda_archive_validation.md
+!/docs/test_logs/dynamicray-memcheck-3653272.log
+!/docs/test_logs/dynamicray-tsan-3653324.log
+!/docs/test_logs/fresh_clone_verification.txt
+!/docs/test_logs/windows_cpu_tests.txt
+!/docs/test_logs/windows_hip_validation.txt
 
 # OS metadata
 Thumbs.db
