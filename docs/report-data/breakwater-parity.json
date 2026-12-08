@@ -1,0 +1,57 @@
+{
+  "settings": {
+    "scene": 3,
+    "width": 1280,
+    "height": 720,
+    "spp": 64,
+    "pilot": 4,
+    "bounces": 5,
+    "seed": 42,
+    "references": "CPU render of the same sampling policy",
+    "gpu": "AMD Radeon RX 6600"
+  },
+  "comparisons": [
+    {
+      "rmse": 9.156135424291606e-07,
+      "nrmse": 3.168027747523513e-06,
+      "max_abs": 0.0006769411265850067,
+      "sampling": "uniform",
+      "mode": "gpu"
+    },
+    {
+      "rmse": 9.156119156120903e-07,
+      "nrmse": 3.16802211872776e-06,
+      "max_abs": 0.0006769411265850067,
+      "sampling": "uniform",
+      "mode": "fixed"
+    },
+    {
+      "rmse": 9.156130374203526e-07,
+      "nrmse": 3.1680260001903396e-06,
+      "max_abs": 0.0006769411265850067,
+      "sampling": "uniform",
+      "mode": "hybrid"
+    },
+    {
+      "rmse": 9.733298144843531e-07,
+      "nrmse": 3.3677500582352995e-06,
+      "max_abs": 0.0007384829223155975,
+      "sampling": "adaptive",
+      "mode": "gpu"
+    },
+    {
+      "rmse": 9.731133057962293e-07,
+      "nrmse": 3.367000931745813e-06,
+      "max_abs": 0.0007384829223155975,
+      "sampling": "adaptive",
+      "mode": "fixed"
+    },
+    {
+      "rmse": 9.733290675020906e-07,
+      "nrmse": 3.367747473654492e-06,
+      "max_abs": 0.0007384829223155975,
+      "sampling": "adaptive",
+      "mode": "hybrid"
+    }
+  ]
+}

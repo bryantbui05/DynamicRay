@@ -1,0 +1,204 @@
+> git -c safe.directory=C:/Users/spicy/Downloads/DynamicRay_AMD/DynamicRay_AMD clone --no-hardlinks --no-checkout <project> <fresh checkout>
+Cloning into '<fresh checkout>'...
+done.
+> git checkout --detach 8d1f56fc4f673b0d7e84bf86eec867dee6d0b730
+HEAD is now at 8d1f56f Initial DynamicRay source
+> cmake -S . -B build-cpu -DDR_BACKEND=CPU -DBUILD_TESTING=ON -DPython3_EXECUTABLE=C:\Users\spicy\AppData\Local\Python\pythoncore-3.14-64\python.exe
+-- Building for: Visual Studio 17 2022
+-- Selecting Windows SDK version 10.0.22621.0 to target Windows 10.0.26200.
+-- The CXX compiler identification is MSVC 19.38.33133.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/VC/Tools/MSVC/14.38.33130/bin/Hostx64/x64/cl.exe - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found OpenMP_CXX: -openmp (found version "2.0") 
+-- Found OpenMP: TRUE (found version "2.0") found components: CXX 
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Failed
+-- Looking for pthread_create in pthreads
+-- Looking for pthread_create in pthreads - not found
+-- Looking for pthread_create in pthread
+-- Looking for pthread_create in pthread - not found
+-- Found Threads: TRUE  
+-- Found Python3: C:\Users\spicy\AppData\Local\Python\pythoncore-3.14-64\python.exe (found version "3.14.7") found components: Interpreter 
+-- Configuring done (10.6s)
+-- Generating done (0.1s)
+-- Build files have been written to: C:/Users/spicy/Downloads/DynamicRay_AMD/DynamicRay_AMD/build-report-check-bv13yeiq/checkout/build-cpu
+> cmake --build build-cpu --config Release
+MSBuild version 17.8.3+195e7f5a3 for .NET Framework
+
+  1>Checking Build System
+  Building Custom Rule C:/Users/spicy/Downloads/DynamicRay_AMD/DynamicRay_AMD/build-report-check-bv13yeiq/checkout/CMakeLists.txt
+  core_tests.cpp
+  core_tests.vcxproj -> <fresh checkout>\build-cpu\Release\core_tests.exe
+  Building Custom Rule C:/Users/spicy/Downloads/DynamicRay_AMD/DynamicRay_AMD/build-report-check-bv13yeiq/checkout/CMakeLists.txt
+  main.cpp
+  gpu_stub.cpp
+  Generating Code...
+  dynamicray.vcxproj -> <fresh checkout>\build-cpu\Release\dynamicray.exe
+  Building Custom Rule C:/Users/spicy/Downloads/DynamicRay_AMD/DynamicRay_AMD/build-report-check-bv13yeiq/checkout/CMakeLists.txt
+  queue_tests.cpp
+  gpu_stub.cpp
+  Generating Code...
+  queue_tests.vcxproj -> <fresh checkout>\build-cpu\Release\queue_tests.exe
+  Building Custom Rule C:/Users/spicy/Downloads/DynamicRay_AMD/DynamicRay_AMD/build-report-check-bv13yeiq/checkout/CMakeLists.txt
+> ctest --test-dir build-cpu -C Release --output-on-failure
+Internal ctest changing into directory: C:/Users/spicy/Downloads/DynamicRay_AMD/DynamicRay_AMD/build-report-check-bv13yeiq/checkout/build-cpu
+Test project C:/Users/spicy/Downloads/DynamicRay_AMD/DynamicRay_AMD/build-report-check-bv13yeiq/checkout/build-cpu
+    Start 1: core
+1/3 Test #1: core .............................   Passed    0.06 sec
+    Start 2: queues
+2/3 Test #2: queues ...........................   Passed    0.07 sec
+    Start 3: integration
+3/3 Test #3: integration ......................   Passed    0.58 sec
+
+100% tests passed, 0 tests failed out of 3
+
+Total Test time (real) =   0.72 sec
+> C:\Users\spicy\AppData\Local\Python\pythoncore-3.14-64\python.exe scripts/build_amd.py --arch gfx1032
+Running: "C:\Program Files\AMD\ROCm\7.2\bin\hipcc.exe" -x hip -O3 -std=c++17 -fopenmp -ffp-contract=off --offload-arch=gfx1032 <fresh checkout>\src\main.cpp <fresh checkout>\src\gpu_hip.cpp -o <fresh checkout>\build-hip\dynamicray.exe
+<fresh checkout>\src\gpu_hip.cpp:34:9: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+   34 |         hipSetDevice(config.device);
+      |         ^~~~~~~~~~~~ ~~~~~~~~~~~~~
+<fresh checkout>\src\gpu_hip.cpp:35:19: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+   35 |         if(stream)hipStreamSynchronize(stream);
+      |                   ^~~~~~~~~~~~~~~~~~~~ ~~~~~~
+<fresh checkout>\src\gpu_hip.cpp:36:18: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+   36 |         if(scene)hipFree(scene);
+      |                  ^~~~~~~ ~~~~~
+<fresh checkout>\src\gpu_hip.cpp:37:51: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+   37 |         for(auto* buffer:coastalBuffers)if(buffer)hipFree(buffer);
+      |                                                   ^~~~~~~ ~~~~~~
+<fresh checkout>\src\gpu_hip.cpp:38:18: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+   38 |         if(tasks)hipFree(tasks);
+      |                  ^~~~~~~ ~~~~~
+<fresh checkout>\src\gpu_hip.cpp:39:20: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+   39 |         if(offsets)hipFree(offsets);
+      |                    ^~~~~~~ ~~~~~~~
+<fresh checkout>\src\gpu_hip.cpp:40:19: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+   40 |         if(pixels)hipFree(pixels);
+      |                   ^~~~~~~ ~~~~~~
+<fresh checkout>\src\gpu_hip.cpp:41:22: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+   41 |         if(hostTasks)hipHostFree(hostTasks);
+      |                      ^~~~~~~~~~~ ~~~~~~~~~
+<fresh checkout>\src\gpu_hip.cpp:42:24: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+   42 |         if(hostOffsets)hipHostFree(hostOffsets);
+      |                        ^~~~~~~~~~~ ~~~~~~~~~~~
+<fresh checkout>\src\gpu_hip.cpp:43:23: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+   43 |         if(hostPixels)hipHostFree(hostPixels);
+      |                       ^~~~~~~~~~~ ~~~~~~~~~~
+<fresh checkout>\src\gpu_hip.cpp:44:18: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+   44 |         if(start)hipEventDestroy(start);
+      |                  ^~~~~~~~~~~~~~~ ~~~~~
+<fresh checkout>\src\gpu_hip.cpp:45:21: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+   45 |         if(uploaded)hipEventDestroy(uploaded);
+      |                     ^~~~~~~~~~~~~~~ ~~~~~~~~
+<fresh checkout>\src\gpu_hip.cpp:46:21: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+   46 |         if(rendered)hipEventDestroy(rendered);
+      |                     ^~~~~~~~~~~~~~~ ~~~~~~~~
+<fresh checkout>\src\gpu_hip.cpp:47:23: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+   47 |         if(downloaded)hipEventDestroy(downloaded);
+      |                       ^~~~~~~~~~~~~~~ ~~~~~~~~~~
+<fresh checkout>\src\gpu_hip.cpp:48:19: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+   48 |         if(stream)hipStreamDestroy(stream);
+      |                   ^~~~~~~~~~~~~~~~ ~~~~~~
+15 warnings generated when compiling for gfx1032.
+<fresh checkout>\src\gpu_hip.cpp:34:9: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+   34 |         hipSetDevice(config.device);
+      |         ^~~~~~~~~~~~ ~~~~~~~~~~~~~
+<fresh checkout>\src\gpu_hip.cpp:35:19: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+   35 |         if(stream)hipStreamSynchronize(stream);
+      |                   ^~~~~~~~~~~~~~~~~~~~ ~~~~~~
+<fresh checkout>\src\gpu_hip.cpp:36:18: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+   36 |         if(scene)hipFree(scene);
+      |                  ^~~~~~~ ~~~~~
+<fresh checkout>\src\gpu_hip.cpp:37:51: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+   37 |         for(auto* buffer:coastalBuffers)if(buffer)hipFree(buffer);
+      |                                                   ^~~~~~~ ~~~~~~
+<fresh checkout>\src\gpu_hip.cpp:38:18: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+   38 |         if(tasks)hipFree(tasks);
+      |                  ^~~~~~~ ~~~~~
+<fresh checkout>\src\gpu_hip.cpp:39:20: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+   39 |         if(offsets)hipFree(offsets);
+      |                    ^~~~~~~ ~~~~~~~
+<fresh checkout>\src\gpu_hip.cpp:40:19: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+   40 |         if(pixels)hipFree(pixels);
+      |                   ^~~~~~~ ~~~~~~
+<fresh checkout>\src\gpu_hip.cpp:41:22: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+   41 |         if(hostTasks)hipHostFree(hostTasks);
+      |                      ^~~~~~~~~~~ ~~~~~~~~~
+<fresh checkout>\src\gpu_hip.cpp:42:24: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+   42 |         if(hostOffsets)hipHostFree(hostOffsets);
+      |                        ^~~~~~~~~~~ ~~~~~~~~~~~
+<fresh checkout>\src\gpu_hip.cpp:43:23: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+   43 |         if(hostPixels)hipHostFree(hostPixels);
+      |                       ^~~~~~~~~~~ ~~~~~~~~~~
+<fresh checkout>\src\gpu_hip.cpp:44:18: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+   44 |         if(start)hipEventDestroy(start);
+      |                  ^~~~~~~~~~~~~~~ ~~~~~
+<fresh checkout>\src\gpu_hip.cpp:45:21: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+   45 |         if(uploaded)hipEventDestroy(uploaded);
+      |                     ^~~~~~~~~~~~~~~ ~~~~~~~~
+<fresh checkout>\src\gpu_hip.cpp:46:21: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+   46 |         if(rendered)hipEventDestroy(rendered);
+      |                     ^~~~~~~~~~~~~~~ ~~~~~~~~
+<fresh checkout>\src\gpu_hip.cpp:47:23: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+   47 |         if(downloaded)hipEventDestroy(downloaded);
+      |                       ^~~~~~~~~~~~~~~ ~~~~~~~~~~
+<fresh checkout>\src\gpu_hip.cpp:48:19: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+   48 |         if(stream)hipStreamDestroy(stream);
+      |                   ^~~~~~~~~~~~~~~~ ~~~~~~
+15 warnings generated when compiling for host.
+
+Built: <fresh checkout>\build-hip\dynamicray.exe
+Next: python scripts/run_local.py --profile smoke
+> build-hip/dynamicray.exe --list-devices
+0: AMD Radeon RX 6600 (gfx1032, 8176 MiB)
+> C:\Users\spicy\AppData\Local\Python\pythoncore-3.14-64\python.exe scripts/validate_gpu.py --exe build-hip/dynamicray.exe --device 0
+cpu scene=0 400416 samples, 0.0872445 s, 1.7109e+07 rays/s -> C:\Users\spicy\AppData\Local\Temp\tmpf5nai6b6\0_uniform_cpu
+gpu scene=0 400416 samples, 0.0067314 s, 2.21747e+08 rays/s -> C:\Users\spicy\AppData\Local\Temp\tmpf5nai6b6\0_uniform_gpu
+fixed scene=0 400416 samples, 0.0096177 s, 1.552e+08 rays/s -> C:\Users\spicy\AppData\Local\Temp\tmpf5nai6b6\0_uniform_fixed
+hybrid scene=0 400416 samples, 0.0062569 s, 2.38563e+08 rays/s -> C:\Users\spicy\AppData\Local\Temp\tmpf5nai6b6\0_uniform_hybrid
+cpu scene=0 400416 samples, 0.0879849 s, 1.72087e+07 rays/s -> C:\Users\spicy\AppData\Local\Temp\tmpf5nai6b6\0_adaptive_cpu
+gpu scene=0 400416 samples, 0.0071284 s, 2.12405e+08 rays/s -> C:\Users\spicy\AppData\Local\Temp\tmpf5nai6b6\0_adaptive_gpu
+fixed scene=0 400416 samples, 0.0106907 s, 1.41629e+08 rays/s -> C:\Users\spicy\AppData\Local\Temp\tmpf5nai6b6\0_adaptive_fixed
+hybrid scene=0 400416 samples, 0.0067885 s, 2.2304e+08 rays/s -> C:\Users\spicy\AppData\Local\Temp\tmpf5nai6b6\0_adaptive_hybrid
+cpu scene=1 400416 samples, 0.0867052 s, 1.72333e+07 rays/s -> C:\Users\spicy\AppData\Local\Temp\tmpf5nai6b6\1_uniform_cpu
+gpu scene=1 400416 samples, 0.0066651 s, 2.24186e+08 rays/s -> C:\Users\spicy\AppData\Local\Temp\tmpf5nai6b6\1_uniform_gpu
+fixed scene=1 400416 samples, 0.0092186 s, 1.62088e+08 rays/s -> C:\Users\spicy\AppData\Local\Temp\tmpf5nai6b6\1_uniform_fixed
+hybrid scene=1 400416 samples, 0.005867 s, 2.54682e+08 rays/s -> C:\Users\spicy\AppData\Local\Temp\tmpf5nai6b6\1_uniform_hybrid
+cpu scene=1 400416 samples, 0.0826377 s, 1.66712e+07 rays/s -> C:\Users\spicy\AppData\Local\Temp\tmpf5nai6b6\1_adaptive_cpu
+gpu scene=1 400416 samples, 0.0081995 s, 1.68019e+08 rays/s -> C:\Users\spicy\AppData\Local\Temp\tmpf5nai6b6\1_adaptive_gpu
+fixed scene=1 400416 samples, 0.0110371 s, 1.24822e+08 rays/s -> C:\Users\spicy\AppData\Local\Temp\tmpf5nai6b6\1_adaptive_fixed
+hybrid scene=1 400416 samples, 0.0073478 s, 1.87494e+08 rays/s -> C:\Users\spicy\AppData\Local\Temp\tmpf5nai6b6\1_adaptive_hybrid
+cpu scene=2 400416 samples, 0.126656 s, 1.21635e+07 rays/s -> C:\Users\spicy\AppData\Local\Temp\tmpf5nai6b6\2_uniform_cpu
+gpu scene=2 400416 samples, 0.0075889 s, 2.03005e+08 rays/s -> C:\Users\spicy\AppData\Local\Temp\tmpf5nai6b6\2_uniform_gpu
+fixed scene=2 400416 samples, 0.0139287 s, 1.10605e+08 rays/s -> C:\Users\spicy\AppData\Local\Temp\tmpf5nai6b6\2_uniform_fixed
+hybrid scene=2 400416 samples, 0.0067944 s, 2.26743e+08 rays/s -> C:\Users\spicy\AppData\Local\Temp\tmpf5nai6b6\2_uniform_hybrid
+cpu scene=2 400416 samples, 0.137837 s, 1.13877e+07 rays/s -> C:\Users\spicy\AppData\Local\Temp\tmpf5nai6b6\2_adaptive_cpu
+gpu scene=2 400416 samples, 0.0095745 s, 1.6394e+08 rays/s -> C:\Users\spicy\AppData\Local\Temp\tmpf5nai6b6\2_adaptive_gpu
+fixed scene=2 400416 samples, 0.0134475 s, 1.16724e+08 rays/s -> C:\Users\spicy\AppData\Local\Temp\tmpf5nai6b6\2_adaptive_fixed
+hybrid scene=2 400416 samples, 0.0088145 s, 1.78075e+08 rays/s -> C:\Users\spicy\AppData\Local\Temp\tmpf5nai6b6\2_adaptive_hybrid
+0 uniform gpu {'rmse': 7.2111802034599905e-06, 'nrmse': 1.949258924094832e-05, 'max_abs': 0.0009212419390678406}
+0 uniform fixed {'rmse': 7.21117030665193e-06, 'nrmse': 1.949256248882053e-05, 'max_abs': 0.0009212419390678406}
+0 uniform hybrid {'rmse': 7.21117782116377e-06, 'nrmse': 1.949258280134754e-05, 'max_abs': 0.0009212419390678406}
+0 adaptive gpu {'rmse': 1.5531524454524728e-05, 'nrmse': 4.2101550878138965e-05, 'max_abs': 0.0019842125475406647}
+0 adaptive fixed {'rmse': 5.6732554671904034e-08, 'nrmse': 1.5378584014463106e-07, 'max_abs': 9.313225746154785e-06}
+0 adaptive hybrid {'rmse': 1.5531513655918937e-05, 'nrmse': 4.210152160618614e-05, 'max_abs': 0.0019842125475406647}
+1 uniform gpu {'rmse': 8.554392895733158e-06, 'nrmse': 8.689265914855271e-06, 'max_abs': 0.0007302649319171906}
+1 uniform fixed {'rmse': 8.554390465551717e-06, 'nrmse': 8.689263446358322e-06, 'max_abs': 0.0007302649319171906}
+1 uniform hybrid {'rmse': 8.55439256427435e-06, 'nrmse': 8.68926557817051e-06, 'max_abs': 0.0007302649319171906}
+1 adaptive gpu {'rmse': 2.2773525504416177e-05, 'nrmse': 2.3746134822811667e-05, 'max_abs': 0.002915680408477783}
+1 adaptive fixed {'rmse': 1.8207923675431596e-06, 'nrmse': 1.8985545753836828e-06, 'max_abs': 0.00018961727619171143}
+1 adaptive hybrid {'rmse': 2.2773519285259016e-05, 'nrmse': 2.37461283380474e-05, 'max_abs': 0.002915680408477783}
+2 uniform gpu {'rmse': 4.40153987550458e-06, 'nrmse': 3.136964006479289e-05, 'max_abs': 0.0005501508712768555}
+2 uniform fixed {'rmse': 4.401535721710524e-06, 'nrmse': 3.1369610460829704e-05, 'max_abs': 0.0005501508712768555}
+2 uniform hybrid {'rmse': 4.401539802631862e-06, 'nrmse': 3.136963954543126e-05, 'max_abs': 0.0005501508712768555}
+2 adaptive gpu {'rmse': 5.358414507684493e-06, 'nrmse': 3.8231730993297333e-05, 'max_abs': 0.0006697550415992737}
+2 adaptive fixed {'rmse': 5.358412138127138e-06, 'nrmse': 3.8231714086751705e-05, 'max_abs': 0.0006697550415992737}
+2 adaptive hybrid {'rmse': 5.358412651890009e-06, 'nrmse': 3.823171775239643e-05, 'max_abs': 0.0006697550415992737}
+GPU validation passed
+> build-hip/dynamicray.exe --scene 3 --mode gpu --width 96 --height 64 --spp 16 --output fortnite-smoke
+gpu scene=3 98304 samples, 0.0398597 s, 6.99579e+06 rays/s -> fortnite-smoke
+Scene 3 smoke render verified the HIP backend and exact sample budget.

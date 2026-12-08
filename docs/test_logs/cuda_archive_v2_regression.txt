@@ -1,0 +1,3 @@
+Scene 0: v1/v2 CPU allocation matches; linear NRMSE=4.90567895152e-07
+Scene 1: v1/v2 CPU allocation matches; linear NRMSE=1.18262479482e-06
+Scene 2: v1/v2 CPU allocation matches; linear NRMSE=8.97879070224e-08

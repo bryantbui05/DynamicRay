@@ -1,0 +1,59 @@
+LOCAL CPU TESTS: GPU labels below use a CPU stand-in, not HIP hardware.
+make: Entering directory '/workspace/scratch/dafd500b345c/DynamicRay_AMD'
+./build/core_tests
+Core geometry, RNG, environment, scene tests passed
+python3 tests/integration.py ./build/dynamicray
+Integration: 3 scenes, exact budgets, partial tiles, deterministic threads, uniform sampling, invalid arguments passed
+mkdir -p build
+g++ -O3 -std=c++17 -Wall -Wextra -Wpedantic -fopenmp -ffp-contract=off -Isrc src/main.cpp tests/mock_gpu.cpp -pthread -o build/scheduler_test
+mkdir -p build
+g++ -O3 -std=c++17 -Wall -Wextra -Wpedantic -fopenmp -ffp-contract=off -Isrc tests/queue_tests.cpp src/gpu_stub.cpp -pthread -o build/queue_tests
+./build/queue_tests
+Queue cancellation, deadline admission, concurrent exactly-once ownership passed
+python3 scripts/validate_gpu.py --exe build/scheduler_test
+cpu scene=0 400416 samples, 0.0740805 s, 2.01492e+07 rays/s -> /tmp/tmp5ahcsw5k/0_uniform_cpu
+gpu scene=0 400416 samples, 0.145687 s, 1.02457e+07 rays/s -> /tmp/tmp5ahcsw5k/0_uniform_gpu
+fixed scene=0 400416 samples, 0.13694 s, 1.09001e+07 rays/s -> /tmp/tmp5ahcsw5k/0_uniform_fixed
+hybrid scene=0 400416 samples, 0.102691 s, 1.45356e+07 rays/s -> /tmp/tmp5ahcsw5k/0_uniform_hybrid
+cpu scene=0 400416 samples, 0.0888243 s, 1.70461e+07 rays/s -> /tmp/tmp5ahcsw5k/0_adaptive_cpu
+gpu scene=0 400416 samples, 0.146031 s, 1.03684e+07 rays/s -> /tmp/tmp5ahcsw5k/0_adaptive_gpu
+fixed scene=0 400416 samples, 0.135567 s, 1.11687e+07 rays/s -> /tmp/tmp5ahcsw5k/0_adaptive_fixed
+hybrid scene=0 400416 samples, 0.130838 s, 1.15724e+07 rays/s -> /tmp/tmp5ahcsw5k/0_adaptive_hybrid
+cpu scene=1 400416 samples, 0.0842982 s, 1.77254e+07 rays/s -> /tmp/tmp5ahcsw5k/1_uniform_cpu
+gpu scene=1 400416 samples, 0.183464 s, 8.1445e+06 rays/s -> /tmp/tmp5ahcsw5k/1_uniform_gpu
+fixed scene=1 400416 samples, 0.142276 s, 1.05023e+07 rays/s -> /tmp/tmp5ahcsw5k/1_uniform_fixed
+hybrid scene=1 400416 samples, 0.106461 s, 1.40354e+07 rays/s -> /tmp/tmp5ahcsw5k/1_uniform_hybrid
+cpu scene=1 400416 samples, 0.0727567 s, 1.89353e+07 rays/s -> /tmp/tmp5ahcsw5k/1_adaptive_cpu
+gpu scene=1 400416 samples, 0.130656 s, 1.05443e+07 rays/s -> /tmp/tmp5ahcsw5k/1_adaptive_gpu
+fixed scene=1 400416 samples, 0.121735 s, 1.1317e+07 rays/s -> /tmp/tmp5ahcsw5k/1_adaptive_fixed
+hybrid scene=1 400416 samples, 0.133068 s, 1.03532e+07 rays/s -> /tmp/tmp5ahcsw5k/1_adaptive_hybrid
+cpu scene=2 400416 samples, 0.135686 s, 1.1354e+07 rays/s -> /tmp/tmp5ahcsw5k/2_uniform_cpu
+gpu scene=2 400416 samples, 0.221811 s, 6.94548e+06 rays/s -> /tmp/tmp5ahcsw5k/2_uniform_gpu
+fixed scene=2 400416 samples, 0.21712 s, 7.09555e+06 rays/s -> /tmp/tmp5ahcsw5k/2_uniform_fixed
+hybrid scene=2 400416 samples, 0.155404 s, 9.9134e+06 rays/s -> /tmp/tmp5ahcsw5k/2_uniform_hybrid
+cpu scene=2 400416 samples, 0.111961 s, 1.40195e+07 rays/s -> /tmp/tmp5ahcsw5k/2_adaptive_cpu
+gpu scene=2 400416 samples, 0.217186 s, 7.22717e+06 rays/s -> /tmp/tmp5ahcsw5k/2_adaptive_gpu
+fixed scene=2 400416 samples, 0.215989 s, 7.26724e+06 rays/s -> /tmp/tmp5ahcsw5k/2_adaptive_fixed
+hybrid scene=2 400416 samples, 0.164096 s, 9.56539e+06 rays/s -> /tmp/tmp5ahcsw5k/2_adaptive_hybrid
+0 uniform gpu {'rmse': 0.0, 'nrmse': 0.0, 'max_abs': 0.0}
+0 uniform fixed {'rmse': 0.0, 'nrmse': 0.0, 'max_abs': 0.0}
+0 uniform hybrid {'rmse': 0.0, 'nrmse': 0.0, 'max_abs': 0.0}
+0 adaptive gpu {'rmse': 0.0, 'nrmse': 0.0, 'max_abs': 0.0}
+0 adaptive fixed {'rmse': 0.0, 'nrmse': 0.0, 'max_abs': 0.0}
+0 adaptive hybrid {'rmse': 0.0, 'nrmse': 0.0, 'max_abs': 0.0}
+1 uniform gpu {'rmse': 0.0, 'nrmse': 0.0, 'max_abs': 0.0}
+1 uniform fixed {'rmse': 0.0, 'nrmse': 0.0, 'max_abs': 0.0}
+1 uniform hybrid {'rmse': 0.0, 'nrmse': 0.0, 'max_abs': 0.0}
+1 adaptive gpu {'rmse': 0.0, 'nrmse': 0.0, 'max_abs': 0.0}
+1 adaptive fixed {'rmse': 0.0, 'nrmse': 0.0, 'max_abs': 0.0}
+1 adaptive hybrid {'rmse': 0.0, 'nrmse': 0.0, 'max_abs': 0.0}
+2 uniform gpu {'rmse': 0.0, 'nrmse': 0.0, 'max_abs': 0.0}
+2 uniform fixed {'rmse': 0.0, 'nrmse': 0.0, 'max_abs': 0.0}
+2 uniform hybrid {'rmse': 0.0, 'nrmse': 0.0, 'max_abs': 0.0}
+2 adaptive gpu {'rmse': 0.0, 'nrmse': 0.0, 'max_abs': 0.0}
+2 adaptive fixed {'rmse': 0.0, 'nrmse': 0.0, 'max_abs': 0.0}
+2 adaptive hybrid {'rmse': 0.0, 'nrmse': 0.0, 'max_abs': 0.0}
+GPU validation passed
+python3 tests/scheduler_integration.py build/scheduler_test
+Scheduler integration passed: repeated concurrent equivalence, accounting, fixed endpoints, tiny GPU-only fallback, exception cancellation
+make: Leaving directory '/workspace/scratch/dafd500b345c/DynamicRay_AMD'

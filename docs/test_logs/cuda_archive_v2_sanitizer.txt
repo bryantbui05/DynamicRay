@@ -1,0 +1,1 @@
+Scheduler integration passed: repeated concurrent equivalence, accounting, fixed endpoints, tiny GPU-only fallback, exception cancellation

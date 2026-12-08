@@ -1,0 +1,44 @@
+0: AMD Radeon RX 6600 (gfx1032, 8176 MiB)
+cpu scene=0 400416 samples, 0.0842497 s, 1.77172e+07 rays/s -> <temporary directory>\0_uniform_cpu
+gpu scene=0 400416 samples, 0.0079894 s, 1.86831e+08 rays/s -> <temporary directory>\0_uniform_gpu
+fixed scene=0 400416 samples, 0.0118853 s, 1.25589e+08 rays/s -> <temporary directory>\0_uniform_fixed
+hybrid scene=0 400416 samples, 0.0058812 s, 2.53803e+08 rays/s -> <temporary directory>\0_uniform_hybrid
+cpu scene=0 400416 samples, 0.0882997 s, 1.71474e+07 rays/s -> <temporary directory>\0_adaptive_cpu
+gpu scene=0 400416 samples, 0.007359 s, 2.05749e+08 rays/s -> <temporary directory>\0_adaptive_gpu
+fixed scene=0 400416 samples, 0.0106795 s, 1.41777e+08 rays/s -> <temporary directory>\0_adaptive_fixed
+hybrid scene=0 400416 samples, 0.0065306 s, 2.31849e+08 rays/s -> <temporary directory>\0_adaptive_hybrid
+cpu scene=1 400416 samples, 0.0865425 s, 1.72657e+07 rays/s -> <temporary directory>\1_uniform_cpu
+gpu scene=1 400416 samples, 0.0063397 s, 2.35693e+08 rays/s -> <temporary directory>\1_uniform_gpu
+fixed scene=1 400416 samples, 0.0091104 s, 1.64013e+08 rays/s -> <temporary directory>\1_uniform_fixed
+hybrid scene=1 400416 samples, 0.0054873 s, 2.72305e+08 rays/s -> <temporary directory>\1_uniform_hybrid
+cpu scene=1 400416 samples, 0.0792375 s, 1.73866e+07 rays/s -> <temporary directory>\1_adaptive_cpu
+gpu scene=1 400416 samples, 0.0077277 s, 1.78277e+08 rays/s -> <temporary directory>\1_adaptive_gpu
+fixed scene=1 400416 samples, 0.0114456 s, 1.20367e+08 rays/s -> <temporary directory>\1_adaptive_fixed
+hybrid scene=1 400416 samples, 0.0068428 s, 2.01331e+08 rays/s -> <temporary directory>\1_adaptive_hybrid
+cpu scene=2 400416 samples, 0.127483 s, 1.20846e+07 rays/s -> <temporary directory>\2_uniform_cpu
+gpu scene=2 400416 samples, 0.0073795 s, 2.08765e+08 rays/s -> <temporary directory>\2_uniform_gpu
+fixed scene=2 400416 samples, 0.0129313 s, 1.19136e+08 rays/s -> <temporary directory>\2_uniform_fixed
+hybrid scene=2 400416 samples, 0.0064512 s, 2.38806e+08 rays/s -> <temporary directory>\2_uniform_hybrid
+cpu scene=2 400416 samples, 0.128226 s, 1.22412e+07 rays/s -> <temporary directory>\2_adaptive_cpu
+gpu scene=2 400416 samples, 0.0092554 s, 1.69592e+08 rays/s -> <temporary directory>\2_adaptive_gpu
+fixed scene=2 400416 samples, 0.0131689 s, 1.19193e+08 rays/s -> <temporary directory>\2_adaptive_fixed
+hybrid scene=2 400416 samples, 0.0089898 s, 1.74602e+08 rays/s -> <temporary directory>\2_adaptive_hybrid
+0 uniform gpu {'rmse': 7.2111802034599905e-06, 'nrmse': 1.949258924094832e-05, 'max_abs': 0.0009212419390678406}
+0 uniform fixed {'rmse': 7.21117030665193e-06, 'nrmse': 1.949256248882053e-05, 'max_abs': 0.0009212419390678406}
+0 uniform hybrid {'rmse': 7.21117782116377e-06, 'nrmse': 1.949258280134754e-05, 'max_abs': 0.0009212419390678406}
+0 adaptive gpu {'rmse': 1.5531524454524728e-05, 'nrmse': 4.2101550878138965e-05, 'max_abs': 0.0019842125475406647}
+0 adaptive fixed {'rmse': 5.6732554671904034e-08, 'nrmse': 1.5378584014463106e-07, 'max_abs': 9.313225746154785e-06}
+0 adaptive hybrid {'rmse': 1.5531517245452444e-05, 'nrmse': 4.2101531336391825e-05, 'max_abs': 0.0019842125475406647}
+1 uniform gpu {'rmse': 8.554392895733158e-06, 'nrmse': 8.689265914855271e-06, 'max_abs': 0.0007302649319171906}
+1 uniform fixed {'rmse': 8.554390465551717e-06, 'nrmse': 8.689263446358322e-06, 'max_abs': 0.0007302649319171906}
+1 uniform hybrid {'rmse': 8.55439256427435e-06, 'nrmse': 8.68926557817051e-06, 'max_abs': 0.0007302649319171906}
+1 adaptive gpu {'rmse': 2.2773525504416177e-05, 'nrmse': 2.3746134822811667e-05, 'max_abs': 0.002915680408477783}
+1 adaptive fixed {'rmse': 1.8207923675431596e-06, 'nrmse': 1.8985545753836828e-06, 'max_abs': 0.00018961727619171143}
+1 adaptive hybrid {'rmse': 2.2773519317620144e-05, 'nrmse': 2.3746128371790604e-05, 'max_abs': 0.002915680408477783}
+2 uniform gpu {'rmse': 4.40153987550458e-06, 'nrmse': 3.136964006479289e-05, 'max_abs': 0.0005501508712768555}
+2 uniform fixed {'rmse': 4.401535721710524e-06, 'nrmse': 3.1369610460829704e-05, 'max_abs': 0.0005501508712768555}
+2 uniform hybrid {'rmse': 4.401539802631862e-06, 'nrmse': 3.136963954543126e-05, 'max_abs': 0.0005501508712768555}
+2 adaptive gpu {'rmse': 5.358414507684493e-06, 'nrmse': 3.8231730993297333e-05, 'max_abs': 0.0006697550415992737}
+2 adaptive fixed {'rmse': 5.358412138127138e-06, 'nrmse': 3.8231714086751705e-05, 'max_abs': 0.0006697550415992737}
+2 adaptive hybrid {'rmse': 5.358412651890009e-06, 'nrmse': 3.823171775239643e-05, 'max_abs': 0.0006697550415992737}
+GPU validation passed

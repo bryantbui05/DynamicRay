@@ -1,0 +1,206 @@
+
+Lmod is automatically replacing "intel/19.1.1" with "gcc/11.2.0".
+
+
+Due to MODULEPATH changes, the following have been reloaded:
+  1) impi/19.0.9     2) python3/3.9.7
+
+Job: 3653272
+Node: v330-016.ls6.tacc.utexas.edu
+2026-12-07T22:40:38-06:00
+
+Currently Loaded Modules:
+  1) autotools/1.4   4) xalt/3.1     7) cuda/12.8     (g)
+  2) cmake/4.1.1     5) TACC         8) python3/3.9.7
+  3) pmix/3.2.3      6) gcc/11.2.0   9) impi/19.0.9
+
+  Where:
+   g:  built for GPU
+
+ 
+
+8d1f56fc4f673b0d7e84bf86eec867dee6d0b730
+GPU 0: NVIDIA A100-PCIE-40GB (UUID: GPU-d3dd6a45-da8c-51f9-a9ac-2fe834fe5523)
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2025 NVIDIA Corporation
+Built on Wed_Jan_15_19:20:09_PST_2025
+Cuda compilation tools, release 12.8, V12.8.61
+Build cuda_12.8.r12.8/compiler.35404655_0
+cmake version 4.1.1
+
+CMake suite maintained and supported by Kitware (kitware.com/cmake).
+NVIDIA (R) Compute Sanitizer
+Copyright (c) 2020-2025 NVIDIA Corporation
+Version 2025.1.0.0 (build 35351055) (public-release)
+-- The CXX compiler identification is GNU 11.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /opt/apps/gcc/11.2.0/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found OpenMP_CXX: -fopenmp (found version "4.5")
+-- Found OpenMP: TRUE (found version "4.5") found components: CXX
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Failed
+-- Looking for pthread_create in pthreads
+-- Looking for pthread_create in pthreads - not found
+-- Looking for pthread_create in pthread
+-- Looking for pthread_create in pthread - found
+-- Found Threads: TRUE
+-- The CUDA compiler identification is NVIDIA 12.8.61 with host compiler GNU 11.2.0
+-- Detecting CUDA compiler ABI info
+-- Detecting CUDA compiler ABI info - done
+-- Check for working CUDA compiler: /opt/apps/cuda/12.8/bin/nvcc - skipped
+-- Detecting CUDA compile features
+-- Detecting CUDA compile features - done
+-- Configuring done (55.3s)
+-- Generating done (4.1s)
+-- Build files have been written to: /scratch/11824/bryanbui/dynamicray-memcheck-3653272/run.YMub7C/build
+[ 66%] Building CXX object CMakeFiles/dynamicray.dir/src/main.cpp.o
+[ 66%] Building CUDA object CMakeFiles/dynamicray.dir/src/gpu.cu.o
+/scratch/11824/bryanbui/dynamicray-memcheck-3653272/run.YMub7C/source/src/core.hpp(16): warning #20012-D: __host__ annotation is ignored on a function("V") that is explicitly defaulted on its first declaration
+   __attribute__((host)) __attribute__((device)) V()=default; __attribute__((host)) __attribute__((device)) V(float a,float b,float c):x(a),y(b),z(c){}
+                  ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/scratch/11824/bryanbui/dynamicray-memcheck-3653272/run.YMub7C/source/src/core.hpp(16): warning #20012-D: __device__ annotation is ignored on a function("V") that is explicitly defaulted on its first declaration
+   __attribute__((host)) __attribute__((device)) V()=default; __attribute__((host)) __attribute__((device)) V(float a,float b,float c):x(a),y(b),z(c){}
+                                        ^
+
+/scratch/11824/bryanbui/dynamicray-memcheck-3653272/run.YMub7C/source/src/core.hpp(16): warning #20012-D: __host__ annotation is ignored on a function("V") that is explicitly defaulted on its first declaration
+   __attribute__((host)) __attribute__((device)) V()=default; __attribute__((host)) __attribute__((device)) V(float a,float b,float c):x(a),y(b),z(c){}
+                  ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/scratch/11824/bryanbui/dynamicray-memcheck-3653272/run.YMub7C/source/src/core.hpp(16): warning #20012-D: __device__ annotation is ignored on a function("V") that is explicitly defaulted on its first declaration
+   __attribute__((host)) __attribute__((device)) V()=default; __attribute__((host)) __attribute__((device)) V(float a,float b,float c):x(a),y(b),z(c){}
+                                        ^
+
+[100%] Linking CXX executable dynamicray
+[100%] Built target dynamicray
+0: NVIDIA A100-PCIE-40GB
+
+CUDA memcheck: scene0-uniform-gpu | 129 x 97, 32 spp, seed 42
+========= COMPUTE-SANITIZER
+gpu scene=0 400416 samples, 0.319397 s, 4.67338e+06 rays/s -> /scratch/11824/bryanbui/dynamicray-memcheck-3653272/run.YMub7C/cases/scene0-uniform-gpu
+========= ERROR SUMMARY: 0 errors
+
+CUDA memcheck: scene0-uniform-fixed | 129 x 97, 32 spp, seed 42
+========= COMPUTE-SANITIZER
+fixed scene=0 400416 samples, 0.214562 s, 6.9568e+06 rays/s -> /scratch/11824/bryanbui/dynamicray-memcheck-3653272/run.YMub7C/cases/scene0-uniform-fixed
+========= ERROR SUMMARY: 0 errors
+
+CUDA memcheck: scene0-uniform-hybrid | 129 x 97, 32 spp, seed 42
+========= COMPUTE-SANITIZER
+hybrid scene=0 400416 samples, 0.0936876 s, 1.59324e+07 rays/s -> /scratch/11824/bryanbui/dynamicray-memcheck-3653272/run.YMub7C/cases/scene0-uniform-hybrid
+========= ERROR SUMMARY: 0 errors
+
+CUDA memcheck: scene0-adaptive-gpu | 129 x 97, 32 spp, seed 42
+========= COMPUTE-SANITIZER
+gpu scene=0 400416 samples, 0.350988 s, 4.31385e+06 rays/s -> /scratch/11824/bryanbui/dynamicray-memcheck-3653272/run.YMub7C/cases/scene0-adaptive-gpu
+========= ERROR SUMMARY: 0 errors
+
+CUDA memcheck: scene0-adaptive-fixed | 129 x 97, 32 spp, seed 42
+========= COMPUTE-SANITIZER
+fixed scene=0 400416 samples, 0.283741 s, 5.33625e+06 rays/s -> /scratch/11824/bryanbui/dynamicray-memcheck-3653272/run.YMub7C/cases/scene0-adaptive-fixed
+========= ERROR SUMMARY: 0 errors
+
+CUDA memcheck: scene0-adaptive-hybrid | 129 x 97, 32 spp, seed 42
+========= COMPUTE-SANITIZER
+hybrid scene=0 400416 samples, 0.197694 s, 7.65885e+06 rays/s -> /scratch/11824/bryanbui/dynamicray-memcheck-3653272/run.YMub7C/cases/scene0-adaptive-hybrid
+========= ERROR SUMMARY: 0 errors
+
+CUDA memcheck: scene1-uniform-gpu | 129 x 97, 32 spp, seed 42
+========= COMPUTE-SANITIZER
+gpu scene=1 400416 samples, 0.321577 s, 4.64654e+06 rays/s -> /scratch/11824/bryanbui/dynamicray-memcheck-3653272/run.YMub7C/cases/scene1-uniform-gpu
+========= ERROR SUMMARY: 0 errors
+
+CUDA memcheck: scene1-uniform-fixed | 129 x 97, 32 spp, seed 42
+========= COMPUTE-SANITIZER
+fixed scene=1 400416 samples, 0.224348 s, 6.66028e+06 rays/s -> /scratch/11824/bryanbui/dynamicray-memcheck-3653272/run.YMub7C/cases/scene1-uniform-fixed
+========= ERROR SUMMARY: 0 errors
+
+CUDA memcheck: scene1-uniform-hybrid | 129 x 97, 32 spp, seed 42
+========= COMPUTE-SANITIZER
+hybrid scene=1 400416 samples, 0.098046 s, 1.524e+07 rays/s -> /scratch/11824/bryanbui/dynamicray-memcheck-3653272/run.YMub7C/cases/scene1-uniform-hybrid
+========= ERROR SUMMARY: 0 errors
+
+CUDA memcheck: scene1-adaptive-gpu | 129 x 97, 32 spp, seed 42
+========= COMPUTE-SANITIZER
+gpu scene=1 400416 samples, 0.441639 s, 3.11945e+06 rays/s -> /scratch/11824/bryanbui/dynamicray-memcheck-3653272/run.YMub7C/cases/scene1-adaptive-gpu
+========= ERROR SUMMARY: 0 errors
+
+CUDA memcheck: scene1-adaptive-fixed | 129 x 97, 32 spp, seed 42
+========= COMPUTE-SANITIZER
+fixed scene=1 400416 samples, 0.263305 s, 5.23223e+06 rays/s -> /scratch/11824/bryanbui/dynamicray-memcheck-3653272/run.YMub7C/cases/scene1-adaptive-fixed
+========= ERROR SUMMARY: 0 errors
+
+CUDA memcheck: scene1-adaptive-hybrid | 129 x 97, 32 spp, seed 42
+========= COMPUTE-SANITIZER
+hybrid scene=1 400416 samples, 0.318391 s, 4.32697e+06 rays/s -> /scratch/11824/bryanbui/dynamicray-memcheck-3653272/run.YMub7C/cases/scene1-adaptive-hybrid
+========= ERROR SUMMARY: 0 errors
+
+CUDA memcheck: scene2-uniform-gpu | 129 x 97, 32 spp, seed 42
+========= COMPUTE-SANITIZER
+gpu scene=2 400416 samples, 0.552376 s, 2.78901e+06 rays/s -> /scratch/11824/bryanbui/dynamicray-memcheck-3653272/run.YMub7C/cases/scene2-uniform-gpu
+========= ERROR SUMMARY: 0 errors
+
+CUDA memcheck: scene2-uniform-fixed | 129 x 97, 32 spp, seed 42
+========= COMPUTE-SANITIZER
+fixed scene=2 400416 samples, 0.382119 s, 4.03169e+06 rays/s -> /scratch/11824/bryanbui/dynamicray-memcheck-3653272/run.YMub7C/cases/scene2-uniform-fixed
+========= ERROR SUMMARY: 0 errors
+
+CUDA memcheck: scene2-uniform-hybrid | 129 x 97, 32 spp, seed 42
+========= COMPUTE-SANITIZER
+hybrid scene=2 400416 samples, 0.161761 s, 9.52384e+06 rays/s -> /scratch/11824/bryanbui/dynamicray-memcheck-3653272/run.YMub7C/cases/scene2-uniform-hybrid
+========= ERROR SUMMARY: 0 errors
+
+CUDA memcheck: scene2-adaptive-gpu | 129 x 97, 32 spp, seed 42
+========= COMPUTE-SANITIZER
+gpu scene=2 400416 samples, 0.731224 s, 2.14659e+06 rays/s -> /scratch/11824/bryanbui/dynamicray-memcheck-3653272/run.YMub7C/cases/scene2-adaptive-gpu
+========= ERROR SUMMARY: 0 errors
+
+CUDA memcheck: scene2-adaptive-fixed | 129 x 97, 32 spp, seed 42
+========= COMPUTE-SANITIZER
+fixed scene=2 400416 samples, 0.564916 s, 2.77854e+06 rays/s -> /scratch/11824/bryanbui/dynamicray-memcheck-3653272/run.YMub7C/cases/scene2-adaptive-fixed
+========= ERROR SUMMARY: 0 errors
+
+CUDA memcheck: scene2-adaptive-hybrid | 129 x 97, 32 spp, seed 42
+========= COMPUTE-SANITIZER
+hybrid scene=2 400416 samples, 0.364804 s, 4.30269e+06 rays/s -> /scratch/11824/bryanbui/dynamicray-memcheck-3653272/run.YMub7C/cases/scene2-adaptive-hybrid
+========= ERROR SUMMARY: 0 errors
+
+CUDA memcheck: scene3-uniform-gpu | 129 x 97, 32 spp, seed 42
+========= COMPUTE-SANITIZER
+gpu scene=3 400416 samples, 16.2408 s, 70862.8 rays/s -> /scratch/11824/bryanbui/dynamicray-memcheck-3653272/run.YMub7C/cases/scene3-uniform-gpu
+========= ERROR SUMMARY: 0 errors
+
+CUDA memcheck: scene3-uniform-fixed | 129 x 97, 32 spp, seed 42
+========= COMPUTE-SANITIZER
+fixed scene=3 400416 samples, 13.8706 s, 82972.1 rays/s -> /scratch/11824/bryanbui/dynamicray-memcheck-3653272/run.YMub7C/cases/scene3-uniform-fixed
+========= ERROR SUMMARY: 0 errors
+
+CUDA memcheck: scene3-uniform-hybrid | 129 x 97, 32 spp, seed 42
+========= COMPUTE-SANITIZER
+hybrid scene=3 400416 samples, 6.0465 s, 190337 rays/s -> /scratch/11824/bryanbui/dynamicray-memcheck-3653272/run.YMub7C/cases/scene3-uniform-hybrid
+========= ERROR SUMMARY: 0 errors
+
+CUDA memcheck: scene3-adaptive-gpu | 129 x 97, 32 spp, seed 42
+========= COMPUTE-SANITIZER
+gpu scene=3 400416 samples, 17.4464 s, 66978.2 rays/s -> /scratch/11824/bryanbui/dynamicray-memcheck-3653272/run.YMub7C/cases/scene3-adaptive-gpu
+========= ERROR SUMMARY: 0 errors
+
+CUDA memcheck: scene3-adaptive-fixed | 129 x 97, 32 spp, seed 42
+========= COMPUTE-SANITIZER
+fixed scene=3 400416 samples, 13.5954 s, 85950.2 rays/s -> /scratch/11824/bryanbui/dynamicray-memcheck-3653272/run.YMub7C/cases/scene3-adaptive-fixed
+========= ERROR SUMMARY: 0 errors
+
+CUDA memcheck: scene3-adaptive-hybrid | 129 x 97, 32 spp, seed 42
+========= COMPUTE-SANITIZER
+hybrid scene=3 400416 samples, 8.46082 s, 138111 rays/s -> /scratch/11824/bryanbui/dynamicray-memcheck-3653272/run.YMub7C/cases/scene3-adaptive-hybrid
+========= ERROR SUMMARY: 0 errors
+
+PASS: CUDA memcheck reported zero errors for all 24 cases.
+Scratch results: /scratch/11824/bryanbui/dynamicray-memcheck-3653272/run.YMub7C

@@ -1,0 +1,104 @@
+
+Lmod is automatically replacing "intel/19.1.1" with "gcc/11.2.0".
+
+
+Due to MODULEPATH changes, the following have been reloaded:
+  1) impi/19.0.9     2) python3/3.9.7
+
+Job: 3653371
+Node: v330-001.ls6.tacc.utexas.edu
+2026-12-07T23:13:37-06:00
+
+Currently Loaded Modules:
+  1) autotools/1.4   4) xalt/3.1     7) cuda/12.8     (g)
+  2) cmake/4.1.1     5) TACC         8) python3/3.9.7
+  3) pmix/3.2.3      6) gcc/11.2.0   9) impi/19.0.9
+
+  Where:
+   g:  built for GPU
+
+ 
+
+8d1f56fc4f673b0d7e84bf86eec867dee6d0b730
+name, uuid, driver_version
+NVIDIA A100-PCIE-40GB, GPU-a3f516c0-0ff7-5bcf-97d9-4631fc7e63ed, 570.195.03
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2025 NVIDIA Corporation
+Built on Wed_Jan_15_19:20:09_PST_2025
+Cuda compilation tools, release 12.8, V12.8.61
+Build cuda_12.8.r12.8/compiler.35404655_0
+NVIDIA (R) Nsight Compute Command Line Profiler
+Copyright (c) 2018-2024 NVIDIA Corporation
+Version 2025.1.0.0 (build 35237751) (public-release)
+Input: scenes 2 and 3, 640x360, 32 spp, 4 pilot spp, 5 bounces, seed 42
+Adaptive GPU-only, 16-pixel tiles, 128 tiles per batch, skip 8 pilot launches
+-- The CXX compiler identification is GNU 11.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /opt/apps/gcc/11.2.0/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found OpenMP_CXX: -fopenmp (found version "4.5")
+-- Found OpenMP: TRUE (found version "4.5") found components: CXX
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Failed
+-- Looking for pthread_create in pthreads
+-- Looking for pthread_create in pthreads - not found
+-- Looking for pthread_create in pthread
+-- Looking for pthread_create in pthread - found
+-- Found Threads: TRUE
+-- The CUDA compiler identification is NVIDIA 12.8.61 with host compiler GNU 11.2.0
+-- Detecting CUDA compiler ABI info
+-- Detecting CUDA compiler ABI info - done
+-- Check for working CUDA compiler: /opt/apps/cuda/12.8/bin/nvcc - skipped
+-- Detecting CUDA compile features
+-- Detecting CUDA compile features - done
+-- Configuring done (31.4s)
+-- Generating done (1.2s)
+-- Build files have been written to: /scratch/11824/bryanbui/dynamicray-ncu-3653371/run.UJjY7u/build
+[ 66%] Building CXX object CMakeFiles/dynamicray.dir/src/main.cpp.o
+[ 66%] Building CUDA object CMakeFiles/dynamicray.dir/src/gpu.cu.o
+/scratch/11824/bryanbui/dynamicray-ncu-3653371/run.UJjY7u/source/src/core.hpp(16): warning #20012-D: __host__ annotation is ignored on a function("V") that is explicitly defaulted on its first declaration
+   __attribute__((host)) __attribute__((device)) V()=default; __attribute__((host)) __attribute__((device)) V(float a,float b,float c):x(a),y(b),z(c){}
+                  ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/scratch/11824/bryanbui/dynamicray-ncu-3653371/run.UJjY7u/source/src/core.hpp(16): warning #20012-D: __device__ annotation is ignored on a function("V") that is explicitly defaulted on its first declaration
+   __attribute__((host)) __attribute__((device)) V()=default; __attribute__((host)) __attribute__((device)) V(float a,float b,float c):x(a),y(b),z(c){}
+                                        ^
+
+/scratch/11824/bryanbui/dynamicray-ncu-3653371/run.UJjY7u/source/src/core.hpp(16): warning #20012-D: __host__ annotation is ignored on a function("V") that is explicitly defaulted on its first declaration
+   __attribute__((host)) __attribute__((device)) V()=default; __attribute__((host)) __attribute__((device)) V(float a,float b,float c):x(a),y(b),z(c){}
+                  ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/scratch/11824/bryanbui/dynamicray-ncu-3653371/run.UJjY7u/source/src/core.hpp(16): warning #20012-D: __device__ annotation is ignored on a function("V") that is explicitly defaulted on its first declaration
+   __attribute__((host)) __attribute__((device)) V()=default; __attribute__((host)) __attribute__((device)) V(float a,float b,float c):x(a),y(b),z(c){}
+                                        ^
+
+[100%] Linking CXX executable dynamicray
+[100%] Built target dynamicray
+0: NVIDIA A100-PCIE-40GB
+
+Profiling the first production CUDA launch for scene 2.
+==WARNING== Note: Running with unmodified GPU clocks. If not controlled otherwise, profiling results may be inconsistent.
+==PROF== Connected to process 909212 (/scratch/11824/bryanbui/dynamicray-ncu-3653371/run.UJjY7u/build/dynamicray)
+==PROF== Profiling "dr::kernel(const dr::Scene *, dr::Config, const dr::Task *, const int *, int, dr::Pixel *)": 0%....50%....100% - 16 passes
+gpu scene=2 7372800 samples, 6.1446 s, 4.55435e+06 rays/s -> /scratch/11824/bryanbui/dynamicray-ncu-3653371/run.UJjY7u/scene-2-render
+==PROF== Disconnected from process 909212
+==PROF== Report: /scratch/11824/bryanbui/dynamicray-ncu-3653371/run.UJjY7u/scene-2-production.ncu-rep
+
+Profiling the first production CUDA launch for scene 3.
+==WARNING== Note: Running with unmodified GPU clocks. If not controlled otherwise, profiling results may be inconsistent.
+==PROF== Connected to process 909306 (/scratch/11824/bryanbui/dynamicray-ncu-3653371/run.UJjY7u/build/dynamicray)
+==PROF== Profiling "dr::kernel(const dr::Scene *, dr::Config, const dr::Task *, const int *, int, dr::Pixel *)": 0%.
+==WARNING== Launching the workload is taking more time than expected. If this continues to hang, terminate the profile and re-try by profiling the range of all related launches using '--replay-mode range'. See https://docs.nvidia.com/nsight-compute/ProfilingGuide/index.html#replay for more details.
+...50%....100% - 18 passes
+gpu scene=3 7372800 samples, 32.9197 s, 649115 rays/s -> /scratch/11824/bryanbui/dynamicray-ncu-3653371/run.UJjY7u/scene-3-render
+==PROF== Disconnected from process 909306
+==PROF== Report: /scratch/11824/bryanbui/dynamicray-ncu-3653371/run.UJjY7u/scene-3-production.ncu-rep
+
+PASS: Saved two production-kernel profiles, details, and raw metric CSVs.
+Scratch results: /scratch/11824/bryanbui/dynamicray-ncu-3653371/run.UJjY7u
